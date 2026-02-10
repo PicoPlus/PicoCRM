@@ -1,0 +1,28 @@
+@page "/"
+@inject DashboardPageViewModel Vm
+
+<h2>داشبورد</h2>
+@if (Vm.Dashboard is null)
+{
+    <p>در حال دریافت اطلاعات...</p>
+}
+else
+{
+    <div class="card">
+        <h3>نمای خط لوله معاملات</h3>
+        <div class="pipeline">
+            @foreach (var stage in Vm.Dashboard.DealStages)
+            {
+                <div class="stage">
+                    <strong>@stage.StageLabelFa</strong>
+                    <div>تعداد: @stage.DealCount</div>
+                    <div>مبلغ: @stage.AmountSum.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("fa-IR"))</div>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    protected override Task OnInitializedAsync() => Vm.LoadAsync("default", CancellationToken.None);
+}

@@ -1,0 +1,29 @@
+@page "/deals"
+@inject DealsPageViewModel Vm
+
+<h2>فهرست معاملات</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>شناسه</th>
+            <th>عنوان</th>
+            <th>مرحله</th>
+            <th>تاریخ بروزرسانی</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var deal in Vm.Deals)
+        {
+            <tr>
+                <td>@deal.Id</td>
+                <td>@deal.Properties.GetValueOrDefault("dealname")</td>
+                <td>@deal.Properties.GetValueOrDefault("dealstage")</td>
+                <td>@deal.تاریخ_به‌روزرسانی_جلالی</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    protected override Task OnInitializedAsync() => Vm.LoadAsync("default", CancellationToken.None);
+}

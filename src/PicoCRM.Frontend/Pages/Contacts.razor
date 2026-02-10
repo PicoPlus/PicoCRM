@@ -1,0 +1,29 @@
+@page "/contacts"
+@inject ContactsPageViewModel Vm
+
+<h2>فهرست مخاطبان</h2>
+<table class="table">
+    <thead>
+    <tr>
+        <th>شناسه</th>
+        <th>نام</th>
+        <th>نام خانوادگی</th>
+        <th>ایمیل</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var contact in Vm.Contacts)
+    {
+        <tr>
+            <td>@contact.Id</td>
+            <td>@contact.Properties.GetValueOrDefault("firstname")</td>
+            <td>@contact.Properties.GetValueOrDefault("lastname")</td>
+            <td>@contact.Properties.GetValueOrDefault("email")</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@code {
+    protected override Task OnInitializedAsync() => Vm.LoadAsync("default", CancellationToken.None);
+}
